@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/labels/*
+data/regulatory_raw/*
+data/regulatory_processed/*

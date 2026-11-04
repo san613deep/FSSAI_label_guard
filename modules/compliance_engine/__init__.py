@@ -47,6 +47,12 @@ from .rule_testing import (
     run_rule_test_case,
     run_rule_test_suite,
 )
+from .rule_promotion import (
+    assess_rule_promotion_readiness,
+    get_current_promotion_assessment,
+    get_promotion_assessment,
+    list_promotion_assessments,
+)
 from .assessment_report import build_assessment_report
 from .report_export import export_review_workbook
 
@@ -93,6 +99,10 @@ __all__ = [
     "get_rule_test_run",
     "list_rule_test_runs",
     "get_validation_summary",
+    "assess_rule_promotion_readiness",
+    "get_promotion_assessment",
+    "get_current_promotion_assessment",
+    "list_promotion_assessments",
     "build_assessment_report",
     "export_review_workbook",
 ]

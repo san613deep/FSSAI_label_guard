@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0369",
+      "candidate_status": "requires_additional_facts",
+      "required_facts": ["product_name", "true_nature", "front_of_pack"],
+      "related_provisions": [],
+      "reason": "True nature and front-of-pack placement are not represented. This candidate is not enforceable."
+    },
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0373",
+      "candidate_status": "requires_related_provisions",
+      "required_facts": ["ingredient_declaration", "single_ingredient_exemption"],
+      "related_provisions": [],
+      "reason": "The single-ingredient exemption is unresolved, and the declaration requirements continue into later provisions. This candidate is not enforceable."
+    },
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0434",
+      "candidate_status": "requires_related_provisions",
+      "required_facts": ["structured_nutrition_rows", "specified_nutrient_declaration"],
+      "related_provisions": [],
+      "reason": "The nutrient list, provisos, and exemptions, including foods for special dietary uses and special medical purposes, are not closed. This candidate is not enforceable."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "event_id": "audit-rule-synthetic-name--1",
+  "event_type": "packet_recorded",
+  "packet_id": "rule-synthetic-name--1",
+  "rule_id": "rule-synthetic-name",
+  "prior_packet_id": null,
+  "recorded_at": "2026-11-04T00:00:00Z",
+  "reason": "Fixture packet for the synthetic provision. It is not a production rule."
+}

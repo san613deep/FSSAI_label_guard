@@ -18,6 +18,12 @@ from .label_interpretation import interpret_label
 from .rule_readiness import evaluate_rule_readiness
 from .rules import RULES
 from .verified_assessment import run_verified_assessment
+from .rule_candidates import discover_rule_candidates
+from .rule_packets import record_rule_packet
+from .rule_fact_requirements import resolve_rule_facts
+from .rule_packet_evaluator import evaluate_rule_packets
+from .assessment_report import build_assessment_report
+from .report_export import export_review_workbook
 
 __all__ = [
     "CURATED_RULES",
@@ -39,4 +45,10 @@ __all__ = [
     "resolve_label_facts",
     "evaluate_rule_readiness",
     "interpret_label",
+    "discover_rule_candidates",
+    "record_rule_packet",
+    "resolve_rule_facts",
+    "evaluate_rule_packets",
+    "build_assessment_report",
+    "export_review_workbook",
 ]

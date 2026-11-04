@@ -1,0 +1,64 @@
+{
+  "packet_id": "rule-synthetic-name--1",
+  "rule_id": "rule-synthetic-name",
+  "title": "Synthetic product name",
+  "description": "Fixture packet for the synthetic provision. It is not a production rule.",
+  "version": "1",
+  "status": "accepted",
+  "registry_id": "provision:test-synthetic-verified:0001",
+  "original_provision_id": "test-synthetic-verified:0001",
+  "source_document_id": "test-gazette",
+  "provision_number": "1",
+  "evidence_references": [
+    {
+      "evidence_role": "original_gazette",
+      "registry_id": "provision:test-synthetic-verified:0001",
+      "source_document_id": "test-gazette",
+      "page_start": null,
+      "page_end": null,
+      "source_url": "https://example.test/synthetic"
+    }
+  ],
+  "related_context": [],
+  "applicability": {
+    "applicable_categories": [
+      "health_supplement"
+    ],
+    "not_applicable_categories": [],
+    "condition_ids": []
+  },
+  "required_facts": [
+    {
+      "fact_name": "product_name",
+      "expected_status": "resolved",
+      "ambiguity_blocks": true,
+      "source_requirement": "fact_resolution",
+      "applicable_categories": null
+    }
+  ],
+  "exemptions": [],
+  "blockers": [],
+  "eligible_for_assessment": true,
+  "finding_permitted": true,
+  "finding_when": "condition_met",
+  "condition": {
+    "condition_kind": "fact_status_is",
+    "fact_name": "product_name",
+    "expected_status": "resolved",
+    "expected_value": null
+  },
+  "reviewer_decision_ids": [
+    "decision-synthetic-0001"
+  ],
+  "created_by": "fixture-reviewer",
+  "created_at": "2026-11-04T00:00:00Z",
+  "superseded_packet_id": null,
+  "audit_notes": null,
+  "human_review_required": false,
+  "risk_category": "High",
+  "risk_rationale": "Curated fixture rationale. This is not an official severity.",
+  "observation_text": "The synthetic condition matched.",
+  "suggested_wording": "Keep the curated name.",
+  "evidence_required": "No further evidence is curated.",
+  "priority_text": "Confirm the synthetic condition."
+}

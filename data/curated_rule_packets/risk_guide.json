@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "category": "High",
+      "definition": "Potential formulation legality issue, ingredient/additive eligibility or approval not established, potentially misleading performance/health claim, or material nutrient/RDA misstatement.",
+      "action": "Resolve before artwork approval/market release. Confirm current schedule, licence endorsement, formulation, levels, claims evidence and mandatory approval where applicable."
+    },
+    {
+      "category": "Moderate",
+      "definition": "Mandatory declaration, claim substantiation, RDA/nutrition accuracy, warning, allergen, or label-format issue needing correction or evidence.",
+      "action": "Correct artwork and/or document compliance before final release; obtain supporting records and verify against current provisions."
+    },
+    {
+      "category": "Low",
+      "definition": "Wording, presentation, consistency or factual confirmation issue where the supplied text does not itself establish a material violation.",
+      "action": "Correct or verify during artwork finalisation; ensure actual pack and supporting documents match."
+    },
+    {
+      "category": "Important limitation",
+      "definition": "This is a desk review based on the label transcription provided, not a final legal opinion or a confirmation that the product formulation is compliant.",
+      "action": "Current FSSAI schedules/amendments, complete formula, actual artwork, licence endorsement, additive levels, specifications and claim substantiation must be checked. A risk category is a prioritisation tool, not an official FSSAI classification."
+    }
+  ]
+}

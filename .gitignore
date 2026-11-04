@@ -5,3 +5,5 @@ __pycache__/
 data/labels/*
 data/regulatory_raw/*
 data/regulatory_processed/*
+data/jobs/*
+!data/jobs/.gitkeep

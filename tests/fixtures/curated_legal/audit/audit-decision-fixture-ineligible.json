@@ -1,0 +1,9 @@
+{
+  "event_id": "audit-decision-fixture-ineligible",
+  "event_type": "decision_recorded",
+  "decision_id": "decision-fixture-ineligible",
+  "registry_id": "provision:test-fixture-ineligible:0001",
+  "prior_decision_id": null,
+  "recorded_at": "2026-11-04T00:00:00Z",
+  "reason": "Accepted evidence review that is not eligible for assessment."
+}

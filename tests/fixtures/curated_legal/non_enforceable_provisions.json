@@ -1,0 +1,16 @@
+{
+  "provisions": [
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0369",
+      "reason": "Food-name clause 0369 remains non-enforceable. The clause requires the true nature of the food and front-of-pack placement, and later subclauses determine the lawful name."
+    },
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0373",
+      "reason": "Ingredient clause 0373 remains non-enforceable. The single-ingredient exemption is unresolved, and the declaration requirements continue into later provisions."
+    },
+    {
+      "registry_id": "provision:fssai-labelling-display-original:0434",
+      "reason": "Nutrition clause 0434 remains non-enforceable. The provision continues into further requirements, provisos, and exemptions, including foods for special dietary uses and special medical purposes."
+    }
+  ]
+}

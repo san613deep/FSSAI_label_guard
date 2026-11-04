@@ -1,0 +1,24 @@
+{
+  "decision_id": "decision-fixture-ineligible",
+  "registry_id": "provision:test-fixture-ineligible:0001",
+  "original_provision_id": "test-fixture-ineligible:0001",
+  "decision_status": "accepted",
+  "decision_type": "evidence_review",
+  "reviewer": "fixture-reviewer",
+  "reviewed_at": "2026-11-04T00:00:00Z",
+  "reason": "Accepted evidence review that is not eligible for assessment.",
+  "source_evidence": [
+    {
+      "evidence_role": "original_gazette",
+      "registry_id": "provision:test-fixture-ineligible:0001",
+      "source_document_id": "test-gazette",
+      "page_start": 1,
+      "page_end": 1
+    }
+  ],
+  "related_amendment_ids": [],
+  "superseded_decision_id": null,
+  "eligible_for_assessment": false,
+  "finding_permitted": false,
+  "audit_notes": null
+}

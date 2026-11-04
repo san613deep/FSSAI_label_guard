@@ -1,0 +1,9 @@
+{
+  "event_id": "audit-decision-synthetic-prior",
+  "event_type": "decision_recorded",
+  "decision_id": "decision-synthetic-prior",
+  "registry_id": "provision:test-synthetic-verified:0001",
+  "prior_decision_id": null,
+  "recorded_at": "2026-11-03T00:00:00Z",
+  "reason": "Earlier synthetic review retained after a later decision replaced it."
+}

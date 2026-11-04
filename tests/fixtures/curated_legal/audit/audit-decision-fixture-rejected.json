@@ -1,0 +1,9 @@
+{
+  "event_id": "audit-decision-fixture-rejected",
+  "event_type": "decision_recorded",
+  "decision_id": "decision-fixture-rejected",
+  "registry_id": "provision:test-fixture-rejected:0001",
+  "prior_decision_id": null,
+  "recorded_at": "2026-11-04T00:00:00Z",
+  "reason": "Synthetic rejection. This decision is not eligible."
+}

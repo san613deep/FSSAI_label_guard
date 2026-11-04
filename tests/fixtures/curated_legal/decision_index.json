@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "registry_id": "provision:test-synthetic-verified:0001",
+      "decision_id": "decision-synthetic-0001"
+    },
+    {
+      "registry_id": "provision:test-fixture-rejected:0001",
+      "decision_id": "decision-fixture-rejected"
+    },
+    {
+      "registry_id": "provision:test-fixture-ineligible:0001",
+      "decision_id": "decision-fixture-ineligible"
+    }
+  ]
+}

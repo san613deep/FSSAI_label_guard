@@ -1,0 +1,9 @@
+{
+  "event_id": "audit-decision-synthetic-0001",
+  "event_type": "decision_superseded",
+  "decision_id": "decision-synthetic-0001",
+  "registry_id": "provision:test-synthetic-verified:0001",
+  "prior_decision_id": "decision-synthetic-prior",
+  "recorded_at": "2026-11-04T00:00:00Z",
+  "reason": "Synthetic fixture accepted for the verification gates."
+}

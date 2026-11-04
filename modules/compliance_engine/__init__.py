@@ -17,6 +17,7 @@ from .label_facts import extract_label_facts
 from .label_interpretation import interpret_label
 from .rule_readiness import evaluate_rule_readiness
 from .rules import RULES
+from .verified_assessment import run_verified_assessment
 
 __all__ = [
     "CURATED_RULES",
@@ -29,6 +30,7 @@ __all__ = [
     "RuleEvaluation",
     "analyze",
     "run_compliance_assessment",
+    "run_verified_assessment",
     "evaluate_compliance_checks",
     "evaluate_deficiency_rules",
     "evaluate_curated_rules",

@@ -24,6 +24,17 @@ class ComplianceStatus(str, Enum):
     REVIEW_REQUIRED = "review_required"
 
 
+class ApplicabilityStatus(str, Enum):
+    IN_SCOPE = "in_scope"
+    OUT_OF_SCOPE = "out_of_scope"
+    UNKNOWN = "unknown"
+
+
+class CategorySource(str, Enum):
+    EXPLICIT = "explicit"
+    EXTRACTED_LABEL = "extracted_label"
+
+
 class DocumentStatus(str, Enum):
     OFFICIAL = "official"
     CONSOLIDATED = "consolidated"

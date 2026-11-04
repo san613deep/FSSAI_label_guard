@@ -16,6 +16,8 @@ class EvidenceRetrievalCriteria(BaseModel):
     document_id: str
     retrieval_field: str = "source_document_id"
     legal_verification: str = "not_verified"
+    registry_id: str | None = None
+    original_provision_id: str | None = None
 
 
 class Rule(BaseModel):

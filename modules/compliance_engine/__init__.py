@@ -53,6 +53,13 @@ from .rule_promotion import (
     get_promotion_assessment,
     list_promotion_assessments,
 )
+from .production_approvals import (
+    create_production_review,
+    get_current_production_approval,
+    get_production_approval,
+    list_production_approvals,
+    transition_production_approval,
+)
 from .assessment_report import build_assessment_report
 from .report_export import export_review_workbook
 
@@ -103,6 +110,11 @@ __all__ = [
     "get_promotion_assessment",
     "get_current_promotion_assessment",
     "list_promotion_assessments",
+    "create_production_review",
+    "transition_production_approval",
+    "get_production_approval",
+    "get_current_production_approval",
+    "list_production_approvals",
     "build_assessment_report",
     "export_review_workbook",
 ]

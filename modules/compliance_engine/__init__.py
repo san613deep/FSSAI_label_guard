@@ -22,6 +22,31 @@ from .rule_candidates import discover_rule_candidates
 from .rule_packets import record_rule_packet
 from .rule_fact_requirements import resolve_rule_facts
 from .rule_packet_evaluator import evaluate_rule_packets
+from .rule_onboarding import (
+    audit_records,
+    build_review_package,
+    build_rule_specification,
+    commit_rule_packet,
+    prepare_rule_packet,
+)
+from .rule_reviews import (
+    create_rule_review,
+    get_current_review,
+    get_packet_review_status,
+    get_rule_review,
+    list_rule_reviews,
+    transition_rule_review,
+)
+from .rule_testing import (
+    get_rule_test_case,
+    get_rule_test_run,
+    get_validation_summary,
+    list_rule_test_cases,
+    list_rule_test_runs,
+    record_rule_test_case,
+    run_rule_test_case,
+    run_rule_test_suite,
+)
 from .assessment_report import build_assessment_report
 from .report_export import export_review_workbook
 
@@ -49,6 +74,25 @@ __all__ = [
     "record_rule_packet",
     "resolve_rule_facts",
     "evaluate_rule_packets",
+    "audit_records",
+    "build_review_package",
+    "build_rule_specification",
+    "commit_rule_packet",
+    "prepare_rule_packet",
+    "create_rule_review",
+    "transition_rule_review",
+    "get_rule_review",
+    "get_current_review",
+    "list_rule_reviews",
+    "get_packet_review_status",
+    "record_rule_test_case",
+    "run_rule_test_case",
+    "run_rule_test_suite",
+    "get_rule_test_case",
+    "list_rule_test_cases",
+    "get_rule_test_run",
+    "list_rule_test_runs",
+    "get_validation_summary",
     "build_assessment_report",
     "export_review_workbook",
 ]

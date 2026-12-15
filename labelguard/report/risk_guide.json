@@ -1,0 +1,22 @@
+{
+  "High": {
+    "title": "High",
+    "definition": "Potential formulation legality issue, ingredient or additive eligibility not established, a misleading performance or health claim, or a material nutrient or RDA misstatement.",
+    "action": "Resolve before artwork approval or market release. Confirm the current schedule, licence endorsement, formulation, levels, and claim evidence."
+  },
+  "Moderate": {
+    "title": "Moderate",
+    "definition": "A mandatory declaration, claim substantiation, RDA or nutrition accuracy, warning, allergen, or label-format issue that needs correction or evidence.",
+    "action": "Correct the artwork or document the evidence before final release, and check it against the current provision."
+  },
+  "Low": {
+    "title": "Low",
+    "definition": "A wording, presentation, or consistency issue where the label text does not itself show a material violation.",
+    "action": "Correct or verify during artwork finalisation."
+  },
+  "Limitation": {
+    "title": "Important limitation",
+    "definition": "This is a desk review of the label, not a legal opinion and not confirmation that the formulation is compliant.",
+    "action": "Current schedules, the complete formula, the licence endorsement, additive levels, and claim substantiation still have to be checked."
+  }
+}

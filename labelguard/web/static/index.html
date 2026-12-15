@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSSAI Label Compliance</title>
+  <style>
+    :root {
+      --ink: #1c2421;
+      --muted: #5c675f;
+      --line: #d9d3c7;
+      --paper: #f4f1ea;
+      --card: #fffdf8;
+      --green: #1f6b4a;
+      --green-dark: #174e36;
+      --high: #f4c7c3;
+      --moderate: #fce4b3;
+      --low: #d9ead3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header, main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 28px 0 8px; }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    p { line-height: 1.45; }
+    .lede { margin: 0; color: var(--muted); max-width: 68ch; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 600; }
+    label.check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    input[type="file"], input[type="text"], select {
+      font: inherit;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    button {
+      font: inherit;
+      font-weight: 650;
+      color: white;
+      background: var(--green);
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: white; color: var(--green-dark); border: 1px solid var(--green); }
+    .status { font-weight: 650; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .warn { background: #fff6e8; border-color: #efd3a4; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 8px; }
+    th { background: var(--green); color: white; position: sticky; top: 0; }
+    .scroll { overflow: auto; max-height: 560px; border: 1px solid var(--line); border-radius: 8px; }
+    .High { background: var(--high); }
+    .Moderate { background: var(--moderate); }
+    .Low { background: var(--low); }
+    .counts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .count { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: white; }
+    a.button {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 650;
+      color: white;
+      background: var(--green);
+      border-radius: 8px;
+      padding: 10px 16px;
+    }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FSSAI label compliance</h1>
+    <p class="lede">Review a food label on this computer against the local regulation store. Findings are potential deficiencies for a person to check. They are not a certificate of compliance.</p>
+  </header>
+  <main>
+    <section class="card" id="health">Checking local tools…</section>
+    <section class="card">
+      <form id="review-form">
+        <label>Label PDF
+          <input id="file" type="file" accept="application/pdf,.pdf" required>
+        </label>
+        <label>Product name
+          <input id="product-name-hint" type="text" name="product_name" autocomplete="off" placeholder="Filled from the file name">
+        </label>
+        <p class="meta">Type the name printed in large type on the front, or leave the suggestion from the file name. It is used to find that face of the label.</p>
+        <label class="check">
+          <input id="use-vision" type="checkbox" checked>
+          Use the local vision model
+        </label>
+        <p class="meta">Turn this off to read the PDF text layer only. The page image is not sent to the vision model.</p>
+        <div class="row">
+          <label>Product category
+            <select id="category">
+              <option value="">Auto-detect</option>
+            </select>
+          </label>
+          <button id="start" type="submit">Analyse label</button>
+        </div>
+      </form>
+    </section>
+    <section class="card" id="progress" hidden>
+      <p class="status" id="status-text"></p>
+      <p class="meta" id="status-detail"></p>
+    </section>
+    <section class="card warn" id="confirm" hidden>
+      <p id="confirm-reason"></p>
+      <div class="row">
+        <label>Confirm category
+          <select id="confirm-category"></select>
+        </label>
+        <button id="confirm-button" type="button">Continue review</button>
+      </div>
+    </section>
+    <section id="results" hidden>
+      <section class="card">
+        <h2 id="product-name"></h2>
+        <p class="meta" id="product-meta"></p>
+        <div class="counts" id="counts"></div>
+        <p id="model-note"></p>
+        <p><a class="button" id="download" href="#">Download Excel report</a></p>
+        <div id="major"></div>
+        <div id="artwork"></div>
+        <p class="meta" id="disclaimer"></p>
+      </section>
+      <section class="card">
+        <h2>Deficiency review</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Label element</th>
+                <th>Applicable provision</th>
+                <th>Existing declaration</th>
+                <th>Deficiency</th>
+                <th>Suggested wording</th>
+                <th>Corrective action</th>
+                <th>Risk</th>
+                <th>Rationale</th>
+                <th>Reference</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+    const categorySelect = document.querySelector("#category");
+    const confirmSelect = document.querySelector("#confirm-category");
+    const visionBox = document.querySelector("#use-vision");
+    const fileInput = document.querySelector("#file");
+    const productNameHint = document.querySelector("#product-name-hint");
+    let productNameEdited = false;
+    const health = document.querySelector("#health");
+    const visionKey = "labelguard.useVision";
+    let jobId = null;
+    let timer = null;
+
+    const storedVision = sessionStorage.getItem(visionKey);
+    if (storedVision === "0" || storedVision === "1") {
+      visionBox.checked = storedVision === "1";
+    }
+    visionBox.addEventListener("change", () => {
+      sessionStorage.setItem(visionKey, visionBox.checked ? "1" : "0");
+    });
+
+    function nameFromFile(filename) {
+      return filename
+        .replace(/\.pdf$/i, "")
+        .replace(/[_\s]*\d{1,2}[-_.]\d{1,2}[-_.]\d{2,4}\s*$/, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function suggestedProductName() {
+      const typedElsewhere = [...document.querySelectorAll("#review-form input, #review-form textarea")]
+        .filter((node) => node !== productNameHint && node !== fileInput && node.type !== "checkbox" && node.type !== "file")
+        .map((node) => node.value.trim())
+        .find(Boolean);
+      if (typedElsewhere) return typedElsewhere;
+      const file = fileInput.files[0];
+      return file ? nameFromFile(file.name) : "";
+    }
+
+    function fillProductName() {
+      if (productNameEdited && productNameHint.value.trim()) return;
+      const suggested = suggestedProductName();
+      if (suggested) productNameHint.value = suggested;
+    }
+
+    fileInput.addEventListener("change", fillProductName);
+    document.querySelector("#review-form").addEventListener("input", (event) => {
+      if (event.target === productNameHint) {
+        productNameEdited = true;
+        return;
+      }
+      fillProductName();
+    });
+
+    function option(id, label) {
+      const node = document.createElement("option");
+      node.value = id;
+      node.textContent = label;
+      return node;
+    }
+
+    fetch("/api/health").then((response) => response.json()).then((data) => {
+      data.categories.forEach((item) => {
+        categorySelect.append(option(item.id, item.label));
+        confirmSelect.append(option(item.id, item.label));
+      });
+      const parts = [];
+      parts.push(data.store_ready ? data.provisions + " provisions in the local store" : "Regulatory store not built yet. Run python -m labelguard ingest.");
+      parts.push(data.tesseract ? "Tesseract is available" : "Tesseract was not found");
+      parts.push(data.ollama ? "Local model: " + (data.review_model || "unavailable") : "Ollama is not running");
+      if (data.model_note) parts.push(data.model_note);
+      health.textContent = parts.join(" · ");
+    }).catch(() => {
+      health.textContent = "The local status check failed.";
+    });
+
+    document.querySelector("#review-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+      const body = new FormData();
+      body.append("file", file);
+      body.append("category", categorySelect.value);
+      body.append("use_vision", visionBox.checked ? "true" : "false");
+      body.append("product_name", productNameHint.value.trim());
+      sessionStorage.setItem(visionKey, visionBox.checked ? "1" : "0");
+      document.querySelector("#start").disabled = true;
+      showProgress("Uploading the label", "");
+      const response = await fetch("/api/jobs", { method: "POST", body });
+      const payload = await response.json();
+      document.querySelector("#start").disabled = false;
+      if (!response.ok) {
+        showProgress("The review did not start", payload.detail || "Upload failed");
+        return;
+      }
+      jobId = payload.id;
+      poll();
+    });
+
+    document.querySelector("#confirm-button").addEventListener("click", async () => {
+      if (!jobId) return;
+      document.querySelector("#confirm-button").disabled = true;
+      const response = await fetch("/api/jobs/" + jobId + "/category", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category: confirmSelect.value })
+      });
+      document.querySelector("#confirm-button").disabled = false;
+      if (!response.ok) {
+        const payload = await response.json();
+        showProgress("The category was not accepted", payload.detail || "");
+        return;
+      }
+      document.querySelector("#confirm").hidden = true;
+      poll();
+    });
+
+    function showProgress(title, detail) {
+      document.querySelector("#progress").hidden = false;
+      document.querySelector("#status-text").textContent = title;
+      document.querySelector("#status-detail").textContent = detail || "";
+    }
+
+    function poll() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(refresh, 1500);
+      refresh();
+    }
+
+    async function refresh() {
+      if (!jobId) return;
+      const response = await fetch("/api/jobs/" + jobId);
+      if (!response.ok) return;
+      const job = await response.json();
+      showProgress(labelFor(job.status), job.message || "");
+      if (job.status === "needs_category") {
+        clearInterval(timer);
+        const box = document.querySelector("#confirm");
+        box.hidden = false;
+        const proposal = job.category_proposal || {};
+        document.querySelector("#confirm-reason").textContent =
+          (proposal.reason || "Confirm the product category.") + " Suggested: " + (proposal.label || proposal.category || "unknown") + ".";
+        if (proposal.category) confirmSelect.value = proposal.category;
+      }
+      if (job.status === "done") {
+        clearInterval(timer);
+        document.querySelector("#confirm").hidden = true;
+        render(job);
+      }
+      if (job.status === "error") {
+        clearInterval(timer);
+      }
+    }
+
+    function labelFor(status) {
+      const names = {
+        queued: "Waiting to start",
+        inspect: "Reading the PDF",
+        extract: "Reading positioned text",
+        ocr: "Running Tesseract",
+        vision: "Reading the page with the local model",
+        classify: "Classifying label regions",
+        needs_category: "Category confirmation needed",
+        retrieve: "Selecting provisions",
+        review: "Drafting findings",
+        write: "Writing the Excel workbook",
+        done: "Review complete",
+        error: "The review stopped"
+      };
+      return names[status] || status;
+    }
+
+    function render(job) {
+      const summary = job.summary || {};
+      document.querySelector("#results").hidden = false;
+      document.querySelector("#product-name").textContent = summary.product_name || "Product name not identified";
+      document.querySelector("#product-meta").textContent = (summary.category_label || "") + " · " + ((summary.regulations_reviewed || []).join("; ") || "No provisions retrieved");
+      const counts = document.querySelector("#counts");
+      counts.textContent = "";
+      [["Total", summary.total, ""], ["High", summary.high, "High"], ["Moderate", summary.moderate, "Moderate"], ["Low", summary.low, "Low"]].forEach((item) => {
+        const node = document.createElement("div");
+        node.className = "count " + item[2];
+        node.textContent = item[0] + ": " + (item[1] ?? 0);
+        counts.append(node);
+      });
+      document.querySelector("#model-note").textContent = summary.model_note || "";
+      document.querySelector("#disclaimer").textContent = summary.disclaimer || "";
+      const download = document.querySelector("#download");
+      download.href = "/api/jobs/" + job.id + "/report";
+      const major = document.querySelector("#major");
+      major.textContent = "";
+      if ((summary.major_issues || []).length) {
+        const title = document.createElement("strong");
+        title.textContent = "Major issues";
+        major.append(title);
+        const list = document.createElement("ul");
+        summary.major_issues.forEach((issue) => {
+          const item = document.createElement("li");
+          item.textContent = issue;
+          list.append(item);
+        });
+        major.append(list);
+      }
+      const artwork = document.querySelector("#artwork");
+      artwork.textContent = "";
+      if ((summary.artwork_excluded || []).length) {
+        const title = document.createElement("strong");
+        title.textContent = "Artwork notes excluded";
+        artwork.append(title);
+        const list = document.createElement("ul");
+        summary.artwork_excluded.slice(0, 8).forEach((note) => {
+          const item = document.createElement("li");
+          item.textContent = note;
+          list.append(item);
+        });
+        artwork.append(list);
+      }
+      const body = document.querySelector("#rows");
+      body.textContent = "";
+      (job.findings || []).forEach((finding) => {
+        const row = document.createElement("tr");
+        [
+          finding.label_element,
+          finding.applicable_regulation,
+          finding.existing_declaration,
+          finding.deficiency,
+          finding.suggested_wording,
+          finding.corrective_action,
+          finding.risk_category,
+          finding.rationale,
+          finding.reference
+        ].forEach((value, index) => {
+          const cell = document.createElement("td");
+          cell.textContent = value || "";
+          if (index === 6) cell.className = finding.risk_category || "";
+          row.append(cell);
+        });
+        body.append(row);
+      });
+    }
+  </script>
+</body>
+</html>
